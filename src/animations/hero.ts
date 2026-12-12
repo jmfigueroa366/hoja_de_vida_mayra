@@ -2,12 +2,52 @@ import anime from "animejs";
 import { prefersReducedMotion } from "../utils/motion";
 
 /**
+ * Rotación suave del rol en el eyebrow del hero, solo con datos reales.
+ * En pantallas angostas no rota (evita saltos de línea) y con movimiento
+ * reducido queda fijo en «Abogada».
+ */
+const ROLES: readonly string[] = [
+  "Abogada",
+  "Judicante en la Fiscalía",
+  "Dependiente judicial",
+];
+
+function initRoleRotator(): void {
+  const rotator = document.getElementById("roleRotator");
+  if (!rotator) return;
+  if (window.matchMedia("(max-width: 479px)").matches) return;
+
+  let index = 0;
+  window.setInterval(() => {
+    index = (index + 1) % ROLES.length;
+    anime({
+      targets: rotator,
+      opacity: [1, 0],
+      translateY: [0, -6],
+      duration: 350,
+      easing: "easeOutQuad",
+      complete: () => {
+        rotator.textContent = ROLES[index];
+        anime({
+          targets: rotator,
+          opacity: [0, 1],
+          translateY: [8, 0],
+          duration: 450,
+          easing: "easeOutExpo",
+        });
+      },
+    });
+  }, 3600);
+}
+
+/**
  * Nombre letra por letra y aparición inicial de los elementos del hero.
  * Solo actúa si se acepta movimiento; sin JS el contenido se ve igual
  * porque el HTML ya trae el texto completo.
  */
 export function initHero(): void {
   if (prefersReducedMotion()) return;
+  initRoleRotator();
 
   const nameEl = document.getElementById("name");
   if (nameEl) {

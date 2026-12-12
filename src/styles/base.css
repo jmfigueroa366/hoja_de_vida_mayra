@@ -143,6 +143,13 @@ header[id] {
   }
 }
 
+/* Estado activo consistente: leve compresión al pulsar */
+.copy-btn:active,
+#actionBar a:active,
+#toTop:active {
+  transform: scale(0.94);
+}
+
 /* Punto de la línea de tiempo encendido al hacer scroll (timeline.ts).
    Sin capa: gana a las utilidades before:bg-ink de Tailwind. */
 .timeline-card.is-lit::before {

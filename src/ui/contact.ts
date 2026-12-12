@@ -1,5 +1,6 @@
+import anime from "animejs";
 import { EMAIL, PHONE_E164 } from "../data/contact";
-import { prefersFinePointer } from "../utils/motion";
+import { prefersFinePointer, prefersReducedMotion } from "../utils/motion";
 import { showToast } from "./toast";
 
 /** Copia al portapapeles con alternativa (textarea + execCommand) si falla. */
@@ -34,6 +35,28 @@ async function copyText(text: string, okMessage: string): Promise<void> {
  *   En celular el tel: funciona directo.
  */
 export function initContact(): void {
+  // Micro-interacción al pulsar las tarjetas (anime.js, 300–500 ms)
+  if (!prefersReducedMotion()) {
+    document.querySelectorAll<HTMLElement>(".contact-card").forEach((card) => {
+      card.addEventListener("pointerdown", () => {
+        anime({ targets: card, scale: 0.97, duration: 180, easing: "easeOutQuad" });
+      });
+      const release = (): void => {
+        anime({
+          targets: card,
+          scale: 1,
+          duration: 400,
+          easing: "easeOutExpo",
+          complete: () => {
+            card.style.transform = "";
+          },
+        });
+      };
+      card.addEventListener("pointerup", release);
+      card.addEventListener("pointerleave", release);
+    });
+  }
+
   document
     .querySelectorAll<HTMLButtonElement>("[data-copy]")
     .forEach((btn) => {

@@ -36,7 +36,7 @@
   }
 
   .h2 {
-    @apply font-serif text-3xl sm:text-4xl font-bold text-cream flex items-center gap-4 mb-10 after:content-[''] after:h-px after:flex-1 after:bg-gradient-to-r after:from-gold/60 after:to-transparent;
+    @apply font-serif text-4xl sm:text-5xl font-bold text-cream flex items-center gap-4 mb-12 after:content-[''] after:h-px after:flex-1 after:bg-gradient-to-r after:from-gold/60 after:to-transparent;
   }
 
   /* La línea del título se dibuja al entrar en pantalla (reveal.ts).
@@ -91,6 +91,11 @@
 
   .contact-card {
     @apply flex flex-col items-start p-6;
+    /* Borde con degradado dorado sutil (truco padding-box / border-box) */
+    border: 1px solid transparent;
+    background:
+      linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06)) padding-box,
+      linear-gradient(160deg, rgba(211, 165, 102, 0.55), rgba(211, 165, 102, 0.12) 45%, rgba(255, 255, 255, 0.16)) border-box;
   }
 
   .contact-icon {
@@ -105,5 +110,17 @@
 
   .copy-btn {
     @apply inline-flex items-center gap-2 self-start rounded-full border border-white/15 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-cream/70 transition hover:border-gold hover:text-gold;
+  }
+
+  /* Separador decorativo fino entre secciones */
+  .section-sep {
+    height: 1px;
+    margin-top: 3rem;
+    background: linear-gradient(
+      to right,
+      transparent,
+      rgba(211, 165, 102, 0.45) 50%,
+      transparent
+    );
   }
 }
