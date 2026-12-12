@@ -83,4 +83,27 @@
   .timeline-card::before {
     transition: background-color 0.5s ease, box-shadow 0.5s ease;
   }
+
+  /* Tarjetas de contacto (sección «Hablemos») */
+  .contact-col {
+    @apply grid grid-cols-1 content-start gap-3;
+  }
+
+  .contact-card {
+    @apply flex flex-col items-start p-6;
+  }
+
+  .contact-icon {
+    @apply mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-gold/40 bg-gold/10 text-gold transition duration-300;
+  }
+
+  .contact-card:hover .contact-icon,
+  .contact-card:focus-visible .contact-icon {
+    @apply bg-gold text-ink;
+    transform: scale(1.08) rotate(-4deg);
+  }
+
+  .copy-btn {
+    @apply inline-flex items-center gap-2 self-start rounded-full border border-white/15 px-4 py-2 text-xs font-semibold uppercase tracking-widest text-cream/70 transition hover:border-gold hover:text-gold;
+  }
 }

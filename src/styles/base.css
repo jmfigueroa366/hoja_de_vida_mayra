@@ -91,6 +91,58 @@ header[id] {
   transform: translateY(0);
 }
 
+/* Barra fija inferior (solo celular): aparece tras pasar el hero (actionbar.ts) */
+#actionBar {
+  transform: translateY(110%);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#actionBar.is-visible {
+  transform: translateY(0);
+}
+
+.actionbar-inner {
+  padding-top: 0.7rem;
+  padding-bottom: calc(0.7rem + env(safe-area-inset-bottom));
+}
+
+/* Aviso breve reutilizable (toast.ts) */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom));
+  z-index: 90;
+  max-width: calc(100vw - 3rem);
+  padding: 0.7rem 1.25rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(211, 165, 102, 0.5);
+  background: rgba(10, 18, 34, 0.92);
+  color: var(--cream);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+  pointer-events: none;
+}
+
+#toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 767px) {
+  /* En celular el aviso va por encima de la barra inferior */
+  #toast {
+    bottom: calc(5.25rem + env(safe-area-inset-bottom));
+  }
+}
+
 /* Punto de la línea de tiempo encendido al hacer scroll (timeline.ts).
    Sin capa: gana a las utilidades before:bg-ink de Tailwind. */
 .timeline-card.is-lit::before {

@@ -9,6 +9,9 @@ import { initMagnetic } from "./ui/magnetic";
 import { initNav } from "./ui/nav";
 import { initSpotlight } from "./ui/spotlight";
 import { initTilt } from "./ui/tilt";
+import { initActionBar } from "./ui/actionbar";
+import { initContact } from "./ui/contact";
+import { initVCard } from "./ui/vcard";
 
 // Año actual en el pie de página (respaldo estático: 2026 en el HTML).
 const yearEl = document.getElementById("y");
@@ -31,3 +34,6 @@ initNav();
 initSpotlight();
 initTilt();
 initMagnetic();
+initContact();
+initVCard();
+initActionBar();
