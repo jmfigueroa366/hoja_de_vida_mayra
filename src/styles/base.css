@@ -1,0 +1,118 @@
+:root {
+  --ink: #0a1222;
+  --navy: #12203a;
+  --gold: #d3a566;
+  --gold-soft: rgba(211, 165, 102, 0.16);
+  --cream: #f4ebdd;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(60rem 42rem at 12% -10%, rgba(211, 165, 102, 0.13), transparent 60%),
+    radial-gradient(72rem 52rem at 112% 18%, rgba(56, 130, 246, 0.11), transparent 60%),
+    radial-gradient(54rem 40rem at 50% 112%, rgba(211, 165, 102, 0.07), transparent 60%);
+}
+
+/* Grano sutil sobre toda la página */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+::selection {
+  background: rgba(211, 165, 102, 0.85);
+  color: var(--ink);
+}
+
+/* Foco visible con teclado (anillo dorado) */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Desplazamiento suave sin quedar bajo la barra fija */
+section[id],
+header[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Las rejillas nunca desbordan: los hijos pueden encoger */
+.grid > * {
+  min-width: 0;
+}
+
+/* Nombre animado letra por letra (hero.ts) */
+.word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.ch {
+  display: inline-block;
+}
+
+/* Enlace activo de la navegación (nav.ts) */
+.nav-link.is-active {
+  color: var(--gold);
+}
+
+/* Inclinación 3D de la foto (tilt.ts) */
+.tilt-scene {
+  perspective: 900px;
+}
+
+.tilt {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Botón volver arriba (progress.ts) */
+#toTop {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s;
+}
+
+#toTop.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Punto de la línea de tiempo encendido al hacer scroll (timeline.ts).
+   Sin capa: gana a las utilidades before:bg-ink de Tailwind. */
+.timeline-card.is-lit::before {
+  background-color: var(--gold);
+  box-shadow: 0 0 0 6px rgba(211, 165, 102, 0.16), 0 0 18px rgba(211, 165, 102, 0.45);
+}
+
+/* Movimiento reducido: todo estático y visible */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body::before {
+    display: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

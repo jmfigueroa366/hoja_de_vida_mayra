@@ -9,39 +9,12 @@
 <meta property="og:description" content="Abogada titulada de la Universidad Popular del Cesar. Experiencia en la Fiscalía General de la Nación y como dependiente judicial. Valledupar, Colombia.">
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://TU-DOMINIO.vercel.app/">
-<meta property="og:image" content="https://TU-DOMINIO.vercel.app/foto.jpg">
+<meta property="og:image" content="https://TU-DOMINIO.vercel.app/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Maira Alejandra Portela Barrios · Abogada">
 <meta name="twitter:description" content="Abogada titulada de la Universidad Popular del Cesar. Experiencia en la Fiscalía General de la Nación y como dependiente judicial. Valledupar, Colombia.">
-<meta name="twitter:image" content="https://TU-DOMINIO.vercel.app/foto.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E⚖️%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com/3.4.17"></script>
-<script>
-tailwind.config={theme:{extend:{fontFamily:{serif:['Fraunces','Georgia','serif'],sans:['Inter','system-ui','sans-serif']},colors:{ink:'#0a1222',navy:'#12203a',gold:'#d3a566',cream:'#f4ebdd'}}}}
-</script>
-<style type="text/tailwindcss">
-@layer components{
- .card{@apply rounded-2xl border border-white/10 bg-white/[.04] backdrop-blur-md p-6 transition duration-300 hover:-translate-y-1 hover:border-gold/50 hover:bg-white/[.07]}
- .chip{@apply rounded-full border border-white/15 bg-white/[.06] px-4 py-2 text-sm font-medium text-cream transition hover:border-gold hover:text-gold}
- .h2{@apply font-serif text-3xl sm:text-4xl font-bold text-cream flex items-center gap-4 mb-10 after:content-[''] after:h-px after:flex-1 after:bg-gradient-to-r after:from-gold/60 after:to-transparent}
- .date{@apply mt-2 inline-block text-xs font-semibold uppercase tracking-widest text-gold}
-}
-.grid>*{min-width:0}
-html.js .rv{opacity:0}
-.word{display:inline-block;white-space:nowrap}.ch{display:inline-block}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .blob, #photo, .ring { animation: none !important; }
-}
-*:focus-visible {
-  outline: 2px solid #d3a566;
-  outline-offset: 2px;
-}
-</style>
+<meta name="twitter:image" content="https://TU-DOMINIO.vercel.app/og-image.jpg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 </head>
 <body class="bg-ink font-sans text-cream/80 antialiased leading-relaxed overflow-x-hidden">
 <div id="bar" class="fixed left-0 top-0 z-50 h-[3px] w-full origin-left scale-x-0 bg-gradient-to-r from-gold to-cream"></div>
@@ -50,7 +23,19 @@ html.js .rv{opacity:0}
  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
   <a href="#top" class="font-serif text-xl font-bold text-gold">M. Portela</a>
   <ul class="hidden gap-8 text-sm font-medium md:flex">
-   <li><a class="transition hover:text-gold" href="#sobre-mi">Sobre mí</a></li><li><a class="transition hover:text-gold" href="#experiencia">Experiencia</a></li><li><a class="transition hover:text-gold" href="#formacion">Formación</a></li><li><a class="transition hover:text-gold" href="#habilidades">Habilidades</a></li><li><a class="transition hover:text-gold" href="#contacto">Contacto</a></li>
+   <li><a class="nav-link transition hover:text-gold" href="#sobre-mi">Sobre mí</a></li><li><a class="nav-link transition hover:text-gold" href="#experiencia">Experiencia</a></li><li><a class="nav-link transition hover:text-gold" href="#formacion">Formación</a></li><li><a class="nav-link transition hover:text-gold" href="#habilidades">Habilidades</a></li><li><a class="nav-link transition hover:text-gold" href="#contacto">Contacto</a></li>
+  </ul>
+  <button id="menuBtn" type="button" class="inline-flex items-center justify-center rounded-lg p-2 text-cream transition hover:text-gold md:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+ </div>
+ <div id="mobileMenu" class="hidden border-t border-white/10 bg-ink/95 backdrop-blur-lg md:hidden">
+  <ul class="space-y-1 px-6 py-4 text-sm font-medium">
+   <li><a class="nav-link block rounded-lg px-3 py-2 transition hover:text-gold" href="#sobre-mi">Sobre mí</a></li>
+   <li><a class="nav-link block rounded-lg px-3 py-2 transition hover:text-gold" href="#experiencia">Experiencia</a></li>
+   <li><a class="nav-link block rounded-lg px-3 py-2 transition hover:text-gold" href="#formacion">Formación</a></li>
+   <li><a class="nav-link block rounded-lg px-3 py-2 transition hover:text-gold" href="#habilidades">Habilidades</a></li>
+   <li><a class="nav-link block rounded-lg px-3 py-2 transition hover:text-gold" href="#contacto">Contacto</a></li>
   </ul>
  </div>
 </nav>
@@ -65,13 +50,16 @@ html.js .rv{opacity:0}
    <p class="rv mt-6 text-lg text-cream/70"><b class="font-semibold text-cream">Abogada</b> titulada de la Universidad Popular del Cesar · T.P. N.° 461092</p>
    <p class="rv mt-4 max-w-xl text-cream/60">Experiencia en la Fiscalía General de la Nación y como dependiente judicial. Responsable, dinámica y con capacidad de trabajar en equipo y bajo presión.</p>
    <div class="rv mt-8 flex flex-wrap gap-3">
-    <a href="https://wa.me/573135581711" target="_blank" rel="noopener" class="rounded-full bg-gold px-7 py-3 font-semibold text-ink shadow-lg shadow-gold/20 transition hover:-translate-y-0.5 hover:shadow-gold/40">Chatear por WhatsApp</a>
-    <a href="mailto:maportela18@hotmail.com" class="rounded-full border border-cream/30 px-7 py-3 font-semibold text-cream transition hover:-translate-y-0.5 hover:border-gold hover:text-gold">Enviar correo</a>
+    <a href="https://wa.me/573135581711" target="_blank" rel="noopener" class="magnetic rounded-full bg-gold px-7 py-3 font-semibold text-ink shadow-lg shadow-gold/20 transition hover:-translate-y-0.5 hover:shadow-gold/40">Chatear por WhatsApp</a>
+    <a href="mailto:maportela18@hotmail.com" class="magnetic rounded-full border border-cream/30 px-7 py-3 font-semibold text-cream transition hover:-translate-y-0.5 hover:border-gold hover:text-gold">Enviar correo</a>
+    <button id="btnPrint" type="button" class="magnetic no-print rounded-full border border-cream/30 px-7 py-3 font-semibold text-cream transition hover:-translate-y-0.5 hover:border-gold hover:text-gold">Guardar como PDF</button>
    </div>
   </div>
-  <div class="rv relative mx-auto w-full max-w-xs sm:max-w-sm">
-   <div class="ring absolute inset-0 translate-x-4 translate-y-4 rounded-t-full rounded-b-[2rem] border-2 border-gold/70"></div>
-   <img id="photo" src="foto.jpg" alt="Foto de perfil de Maira Alejandra Portela Barrios, abogada en Valledupar" class="relative aspect-[4/5] w-full rounded-t-full rounded-b-[2rem] object-cover shadow-2xl shadow-black/50">
+  <div class="rv tilt-scene relative mx-auto w-full max-w-xs sm:max-w-sm">
+   <div id="photoTilt" class="tilt">
+    <div class="ring absolute inset-0 translate-x-4 translate-y-4 rounded-t-full rounded-b-[2rem] border-2 border-gold/70"></div>
+    <img id="photo" src="/foto.jpg" alt="Foto de perfil de Maira Alejandra Portela Barrios, abogada en Valledupar" class="relative aspect-[4/5] w-full rounded-t-full rounded-b-[2rem] object-cover shadow-2xl shadow-black/50">
+   </div>
   </div>
  </div>
 </header>
@@ -87,14 +75,15 @@ html.js .rv{opacity:0}
   <p class="rv max-w-3xl text-xl text-cream/70">Abogada titulada de la Universidad Popular del Cesar (2026), con tarjeta profesional. He trabajado en trámites procesales, seguimiento de actuaciones judiciales y radicación de memoriales, y cumplí mi judicatura como auxiliar judicial ad honorem en la Fiscalía General de la Nación.</p></section>
 
  <section id="experiencia" class="pt-24"><h2 class="h2 rv">Experiencia</h2>
-  <div class="relative grid grid-cols-1 gap-6 pl-8 before:absolute before:left-[7px] before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-gold before:to-transparent">
-   <article class="card rv relative before:absolute before:-left-[33px] before:top-8 before:h-4 before:w-4 before:rounded-full before:border-[3px] before:border-gold before:bg-ink">
+  <div class="timeline relative grid grid-cols-1 gap-6 pl-8">
+   <div class="timeline-track" aria-hidden="true"><div id="timelineFill" class="timeline-fill"></div></div>
+   <article class="card rv timeline-card relative before:absolute before:-left-[33px] before:top-8 before:h-4 before:w-4 before:rounded-full before:border-[3px] before:border-gold before:bg-ink">
     <h3 class="font-serif text-xl font-bold text-cream">Dependiente judicial</h3><p class="font-semibold text-gold/90">Grupo Empresarial Montero Marulanda S.A.S.</p><span class="date">Mar. 2026 – Jun. 2026</span>
     <ul class="mt-4 list-disc space-y-1 pl-5 marker:text-gold"><li>Apoyo en trámites procesales y seguimiento de actuaciones judiciales.</li><li>Radicación de memoriales y revisión de estados.</li></ul></article>
-   <article class="card rv relative before:absolute before:-left-[33px] before:top-8 before:h-4 before:w-4 before:rounded-full before:border-[3px] before:border-gold before:bg-ink">
+   <article class="card rv timeline-card relative before:absolute before:-left-[33px] before:top-8 before:h-4 before:w-4 before:rounded-full before:border-[3px] before:border-gold before:bg-ink">
     <h3 class="font-serif text-xl font-bold text-cream">Auxiliar judicial ad honorem (judicatura)</h3><p class="font-semibold text-gold/90">Fiscalía General de la Nación · Fiscalía 12 Seccional, Cesar</p><span class="date">3 feb. 2025 – 4 nov. 2025 · 9 meses, 8 h diarias</span>
     <ul class="mt-4 list-disc space-y-1 pl-5 marker:text-gold"><li>Envío de citaciones y notificación de audiencias a policía, peritos y testigos.</li><li>Inventario de expedientes, elaboración de oficios y constancias.</li><li>Órdenes a policía judicial y alimentación del sistema SPOA.</li><li>Proyección de respuestas a derechos de petición, archivos y escritos de acusación.</li></ul></article>
-   <article class="card rv relative before:absolute before:-left-[33px] before:top-8 before:h-4 before:w-4 before:rounded-full before:border-[3px] before:border-gold before:bg-ink">
+   <article class="card rv timeline-card relative before:absolute before:-left-[33px] before:top-8 before:h-4 before:w-4 before:rounded-full before:border-[3px] before:border-gold before:bg-ink">
     <h3 class="font-serif text-xl font-bold text-cream">Secretaria recaudadora</h3><p class="font-semibold text-gold/90">COOMULMECOD · Agustín Codazzi, Cesar</p><span class="date">3 jul. 2017 – 24 sep. 2018</span></article>
   </div></section>
 
@@ -128,26 +117,10 @@ html.js .rv{opacity:0}
 </main>
 <footer class="border-t border-white/10 py-10 text-center text-sm text-cream/50">© <span id="y">2026</span> Maira Alejandra Portela Barrios · Valledupar, Colombia</footer>
 
-<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
-<script>
-document.getElementById('y').textContent=new Date().getFullYear();
-const bar=document.getElementById('bar');
-addEventListener('scroll',()=>{const h=document.documentElement;bar.style.transform='scaleX('+(h.scrollTop/(h.scrollHeight-h.clientHeight||1))+')'},{passive:true});
-if(window.anime&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
- document.documentElement.classList.add('js');
- const nm=document.getElementById('name'),txt=nm.textContent;nm.textContent='';
- txt.split(' ').forEach((w,i,a)=>{const s=document.createElement('span');s.className='word';s.setAttribute('aria-hidden','true');
-  [...w].forEach(c=>{const k=document.createElement('span');k.className='ch';k.style.opacity=0;k.textContent=c;s.appendChild(k)});
-  nm.appendChild(s);if(i<a.length-1)nm.appendChild(document.createTextNode(' '))});
- anime({targets:'#name .ch',opacity:[0,1],translateY:[40,0],rotateZ:[6,0],delay:anime.stagger(32,{start:150}),duration:900,easing:'easeOutExpo'});
- anime({targets:'header .rv',opacity:[0,1],translateY:[24,0],delay:anime.stagger(140,{start:700}),duration:900,easing:'easeOutExpo'});
- anime({targets:'#photo,.ring',translateY:[-8,8],direction:'alternate',loop:true,duration:3200,easing:'easeInOutSine',delay:anime.stagger(250)});
- document.querySelectorAll('.blob').forEach((b,i)=>anime({targets:b,translateX:()=>anime.random(-60,60),translateY:()=>anime.random(-50,50),scale:[1,1.15],direction:'alternate',loop:true,duration:5000+i*1500,easing:'easeInOutQuad'}));
- const seen=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
-  anime({targets:e.target,opacity:[0,1],translateY:[36,0],duration:900,easing:'easeOutExpo'});
-  e.target.querySelectorAll('[data-count]').forEach(n=>{const to=+n.dataset.count,o={v:+(n.dataset.from||0)};anime({targets:o,v:to,round:1,duration:1600,easing:'easeOutExpo',update:()=>n.textContent=o.v})})})},{threshold:.15});
- document.querySelectorAll('main .rv').forEach(el=>io.observe(el));
-}
-</script>
+<button id="toTop" type="button" aria-label="Volver arriba" class="no-print fixed bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-gold/40 bg-ink/80 text-gold shadow-lg shadow-black/40 backdrop-blur-md">
+ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script type="module" src="/src/main.ts"></script>
 </body>
 </html>

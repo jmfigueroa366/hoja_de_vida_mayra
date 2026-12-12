@@ -1,0 +1,117 @@
+@page {
+  margin: 11mm;
+}
+
+@media print {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #1c2434 !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  body::before {
+    display: none !important;
+  }
+
+  /* Nada de navegación, blobs ni controles en papel */
+  nav,
+  #bar,
+  .blob,
+  #toTop,
+  .no-print {
+    display: none !important;
+  }
+
+  header {
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  main {
+    max-width: none !important;
+  }
+
+  section {
+    padding-top: 14pt !important;
+    padding-bottom: 0 !important;
+  }
+
+  /* Todo visible y con texto oscuro legible */
+  .rv,
+  .card,
+  .chip {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  * {
+    color: #1c2434 !important;
+    background: transparent !important;
+    border-color: #d8d8d8 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  b,
+  strong {
+    color: #0a1222 !important;
+  }
+
+  .text-gold,
+  .date,
+  .text-gold\/90 {
+    color: #8a6428 !important;
+  }
+
+  .h2::after {
+    transform: scaleX(1) !important;
+    background: linear-gradient(to right, #b98d4f, transparent) !important;
+  }
+
+  .card {
+    background: #ffffff !important;
+    border: 1px solid #dddddd !important;
+    break-inside: avoid;
+    padding: 10pt !important;
+  }
+
+  .timeline-track {
+    background: #e3e3e3 !important;
+  }
+
+  .timeline-fill {
+    transform: scaleY(1) !important;
+    background: #b98d4f !important;
+  }
+
+  .timeline-card::before {
+    background: #b98d4f !important;
+    border-color: #8a6428 !important;
+  }
+
+  #photo {
+    max-height: 150pt;
+    width: auto;
+  }
+
+  #stats {
+    break-inside: avoid;
+  }
+
+  footer {
+    border-top: 1px solid #dddddd !important;
+    padding-top: 10pt !important;
+  }
+
+  a {
+    text-decoration: none !important;
+  }
+}

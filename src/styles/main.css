@@ -1,0 +1,9 @@
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/inter";
+@import "./base.css";
+@import "./components.css";
+@import "./print.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
