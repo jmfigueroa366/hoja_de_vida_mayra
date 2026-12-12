@@ -1,9 +1,29 @@
 :root {
-  --ink: #0a1222;
-  --navy: #12203a;
-  --gold: #d3a566;
+  /* Canales RGB (sin opacidad): Tailwind los combina con <alpha-value> y
+     este archivo los usa como rgb(var(--c-...) / alfa). Oscuro = valores
+     originales del sitio; el modo claro solo redefine estas variables. */
+  --c-ink: 10 18 34;
+  --c-navy: 18 32 58;
+  --c-gold: 211 165 102;
+  --c-cream: 244 235 221;
   --gold-soft: rgba(211, 165, 102, 0.16);
-  --cream: #f4ebdd;
+}
+
+/* Modo claro: crema elegante con azul marino y dorado más oscuro (AA).
+   - ink pasa a fondo crema claro y cream a texto azul marino, así todas las
+     utilidades (bg-ink, text-cream, …) se invierten solas.
+   - gold #7d5a22 da contraste 5,9:1 sobre la crema (el dorado claro no). */
+[data-theme="light"] {
+  --c-ink: 253 248 238;
+  --c-navy: 243 234 214;
+  --c-gold: 125 90 34;
+  --c-cream: 20 32 54;
+  --gold-soft: rgba(125, 90, 34, 0.14);
+  color-scheme: light;
+}
+
+:root {
+  color-scheme: dark;
 }
 
 html {
@@ -11,7 +31,7 @@ html {
 }
 
 body {
-  background-color: var(--ink);
+  background-color: rgb(var(--c-ink));
   background-image:
     radial-gradient(60rem 42rem at 12% -10%, rgba(211, 165, 102, 0.13), transparent 60%),
     radial-gradient(72rem 52rem at 112% 18%, rgba(56, 130, 246, 0.11), transparent 60%),
@@ -30,13 +50,13 @@ body::before {
 }
 
 ::selection {
-  background: rgba(211, 165, 102, 0.85);
-  color: var(--ink);
+  background: rgb(var(--c-gold) / 0.92);
+  color: rgb(var(--c-ink));
 }
 
 /* Foco visible con teclado (anillo dorado) */
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid rgb(var(--c-gold));
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -64,7 +84,7 @@ header[id] {
 
 /* Enlace activo de la navegación (nav.ts) */
 .nav-link.is-active {
-  color: var(--gold);
+  color: rgb(var(--c-gold));
 }
 
 /* Inclinación 3D de la foto (tilt.ts) */
@@ -115,9 +135,9 @@ header[id] {
   max-width: calc(100vw - 3rem);
   padding: 0.7rem 1.25rem;
   border-radius: 9999px;
-  border: 1px solid rgba(211, 165, 102, 0.5);
-  background: rgba(10, 18, 34, 0.92);
-  color: var(--cream);
+  border: 1px solid rgb(var(--c-gold) / 0.5);
+  background: rgb(var(--c-ink) / 0.92);
+  color: rgb(var(--c-cream));
   font-size: 0.875rem;
   font-weight: 600;
   text-align: center;
@@ -153,8 +173,92 @@ header[id] {
 /* Punto de la línea de tiempo encendido al hacer scroll (timeline.ts).
    Sin capa: gana a las utilidades before:bg-ink de Tailwind. */
 .timeline-card.is-lit::before {
-  background-color: var(--gold);
-  box-shadow: 0 0 0 6px rgba(211, 165, 102, 0.16), 0 0 18px rgba(211, 165, 102, 0.45);
+  background-color: rgb(var(--c-gold));
+  box-shadow: 0 0 0 6px rgb(var(--c-gold) / 0.16), 0 0 18px rgb(var(--c-gold) / 0.45);
+}
+
+/* ===== Modo claro: ajustes AA sobre lo que las variables no alcanzan =====
+   Sin capa: gana a utilidades y componentes de Tailwind. */
+
+/* Los textos atenuados /50 y /60 necesitan más opacidad sobre crema */
+[data-theme="light"] .text-cream\/50 {
+  color: rgb(var(--c-cream) / 0.78);
+}
+
+[data-theme="light"] .text-cream\/60 {
+  color: rgb(var(--c-cream) / 0.8);
+}
+
+/* Bordes y fondos "blancos" pasan a azul marino translúcido */
+[data-theme="light"] .border-white\/10 {
+  border-color: rgb(var(--c-cream) / 0.14);
+}
+
+[data-theme="light"] .border-white\/15 {
+  border-color: rgb(var(--c-cream) / 0.2);
+}
+
+[data-theme="light"] .bg-white\/\[\.06\] {
+  background-color: rgb(var(--c-cream) / 0.06);
+}
+
+/* Tarjetas: blanco cálido sobre el fondo crema */
+[data-theme="light"] .card {
+  background-color: rgb(255 255 255 / 0.55);
+  border-color: rgb(var(--c-cream) / 0.12);
+}
+
+[data-theme="light"] .card:hover {
+  background-color: rgb(255 255 255 / 0.8);
+}
+
+[data-theme="light"] .chip {
+  background-color: rgb(var(--c-cream) / 0.05);
+  border-color: rgb(var(--c-cream) / 0.2);
+}
+
+/* Tarjetas de contacto: capa interior crema + degradado dorado/azul */
+[data-theme="light"] .contact-card {
+  background:
+    linear-gradient(rgba(255, 253, 248, 0.9), rgba(255, 253, 248, 0.9)) padding-box,
+    linear-gradient(160deg, rgb(var(--c-gold) / 0.6), rgb(var(--c-gold) / 0.18) 45%, rgb(var(--c-cream) / 0.22)) border-box;
+}
+
+[data-theme="light"] .copy-btn {
+  border-color: rgb(var(--c-cream) / 0.25);
+}
+
+/* Halos del fondo más suaves sobre crema */
+[data-theme="light"] body {
+  background-image:
+    radial-gradient(60rem 42rem at 12% -10%, rgba(125, 90, 34, 0.1), transparent 60%),
+    radial-gradient(72rem 52rem at 112% 18%, rgba(56, 130, 246, 0.08), transparent 60%),
+    radial-gradient(54rem 40rem at 50% 112%, rgba(125, 90, 34, 0.06), transparent 60%);
+}
+
+/* Línea de tiempo y sus iconos del interruptor de tema */
+[data-theme="light"] .timeline-track {
+  background: rgb(var(--c-cream) / 0.15);
+}
+
+[data-theme="light"] .timeline-fill {
+  background: linear-gradient(to bottom, rgb(var(--c-gold)), rgb(var(--c-gold) / 0.25));
+}
+
+.icon-sun {
+  display: block;
+}
+
+.icon-moon {
+  display: none;
+}
+
+[data-theme="light"] .icon-sun {
+  display: none;
+}
+
+[data-theme="light"] .icon-moon {
+  display: block;
 }
 
 /* Movimiento reducido: todo estático y visible */

@@ -10,6 +10,7 @@ import { initNav } from "./ui/nav";
 import { initSpotlight } from "./ui/spotlight";
 import { initTilt } from "./ui/tilt";
 import { initActionBar } from "./ui/actionbar";
+import { initTheme } from "./ui/theme";
 import { initContact } from "./ui/contact";
 import { initVCard } from "./ui/vcard";
 
@@ -24,6 +25,7 @@ document.getElementById("btnPrint")?.addEventListener("click", () => {
   window.print();
 });
 
+initTheme();
 initHero();
 initBackground();
 initReveal();

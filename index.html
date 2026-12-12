@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Maira Alejandra Portela Barrios · Abogada</title>
+<script>try{var t=localStorage.getItem("theme");if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}</script>
 <meta name="description" content="Abogada titulada de la Universidad Popular del Cesar. Experiencia en la Fiscalía General de la Nación y como dependiente judicial. Valledupar, Colombia.">
 <meta property="og:title" content="Maira Alejandra Portela Barrios · Abogada">
 <meta property="og:description" content="Abogada titulada de la Universidad Popular del Cesar. Experiencia en la Fiscalía General de la Nación y como dependiente judicial. Valledupar, Colombia.">
@@ -35,9 +37,15 @@
   <ul class="hidden gap-8 text-sm font-medium md:flex">
    <li><a class="nav-link transition hover:text-gold" href="#sobre-mi">Sobre mí</a></li><li><a class="nav-link transition hover:text-gold" href="#experiencia">Experiencia</a></li><li><a class="nav-link transition hover:text-gold" href="#formacion">Formación</a></li><li><a class="nav-link transition hover:text-gold" href="#habilidades">Habilidades</a></li><li><a class="nav-link transition hover:text-gold" href="#contacto">Contacto</a></li>
   </ul>
-  <button id="menuBtn" type="button" class="inline-flex items-center justify-center rounded-lg p-2 text-cream transition hover:text-gold md:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
-   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-  </button>
+   <div class="flex items-center gap-1">
+    <button id="themeBtn" type="button" class="no-print inline-flex items-center justify-center rounded-lg p-2 text-cream transition hover:text-gold" aria-label="Activar modo claro" aria-pressed="false" title="Cambiar tema">
+     <svg class="icon-sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+     <svg class="icon-moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button id="menuBtn" type="button" class="inline-flex items-center justify-center rounded-lg p-2 text-cream transition hover:text-gold md:hidden" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileMenu">
+     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+   </div>
  </div>
  <div id="mobileMenu" class="hidden border-t border-white/10 bg-ink/95 backdrop-blur-lg md:hidden">
   <ul class="space-y-1 px-6 py-4 text-sm font-medium">
